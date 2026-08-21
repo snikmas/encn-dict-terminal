@@ -1,24 +1,21 @@
-# 📖 English–Chinese Dictionary (Terminal)
+# English-Chinese dictionary for the terminal
 
-A lightweight terminal-based English–Chinese dictionary powered by API.  
-Supports **bidirectional translation**:  
-- **English → Chinese**  
-- **Chinese → English**  
+A C and ncurses application that translates English and Chinese words through
+the Youdao translation API. It supports both directions and keeps the current
+translation history and saved words in memory while the program runs.
 
----
+## Features
 
-## 🚀 Features
-- Translate English words into Chinese
-- Translate Chinese words into English
-- Runs entirely in the terminal
-- View and manage history / favorites
-- Lightweight dependencies
+- Translate English to Chinese.
+- Translate Chinese to English.
+- Navigate the application with an ncurses interface.
+- Save translations for the current session.
+- Review the current session's translation history.
+- Clear saved words or history from the menu.
 
----
+## Install the dependencies
 
-## 🛠 Dependencies
-
-This project requires the following:
+The project builds on Ubuntu or WSL with these packages:
 
 - `gcc` (C compiler)
 - `make`
@@ -38,54 +35,42 @@ sudo apt install build-essential \
                  libncurses5-dev \
                  libncursesw5-dev
 ```
----
 
-## 📅 Status (as of 2025-09-13)
+## Configure, build, and run
 
-- [X] Basic operations ready
-- [X] Search functionality for English/Chinese words
-- [X] Terminal UI via ncurses
-- [X] Makefile for easy compilation
+The public checkout does not include `finished/headers/config.h`, but
+`finished/headers/main.h` includes it. Create that header locally with the
+required Youdao credentials before you build. Keep the header untracked and do
+not commit the credentials.
 
-## 📋 To-Do (Planned Features)
+The Makefile is in `finished/`, so run the build from that directory:
 
-- [X] Search for English or Chinese words
-- [X] UI via ncurses
-- [ ] Error animations
-- [X] Expand menu and features
-- [ ] Handle long words (>20 symbols) or words with spaces
-- [X] Parse API response cleanly (via cJSON)
-- [X] Create Makefile
-- [X] Organize folder structure
-
-## 💾 Installation
-
-Clone the repository and compile using the provided Makefile:
-
-# Clone repo
-```
+```bash
 git clone https://github.com/snikmas/encn-dict-terminal.git
 cd encn-dict-terminal
-
-# Compile
+cd finished
 make
-
-# Run the program
-./bin/main
-
-```
-## 📖 Usage
-
-1. Launch the program:
-```
 ./bin/main
 ```
 
-2. Navigate the menu:
+Use the menu to choose a translation direction, save a result, review saved
+words, review history, or exit.
 
-- Translate CN→EN or EN→CN
-- View saved words
-- View translation history
-= Exit
+The client sends signed requests to Youdao's translation API. The project does
+not yet provide a documented environment-variable configuration for these
+values.
 
-3. Use on-screen prompts to input words, save translations, or manage history.
+## Current limits
+
+- Saved words and history are kept in memory and disappear when the program exits.
+- The program does not provide a persistent local database or export format.
+- The current input handling does not promise support for long phrases or every
+  multi-word input.
+
+## Clean the build
+
+Run this command from `finished/`:
+
+```bash
+make clean
+```
